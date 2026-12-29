@@ -14,7 +14,7 @@ export function buatGaru() { const g = new THREE.Group(), tg = cyl(.018, .018, 1
   const kp = bx(.5, .03, .06, M(0x7b8187, { metalness: .7, roughness: .4 })); kp.position.y = -1.2; g.add(kp); for (let i = 0; i < 9; i++) { const t = bx(.012, .14, .012, M(0x7b8187, { metalness: .7 })); t.position.set(-.22 + i * .055, -1.28, 0); g.add(t); } return g; }
 export function buatPapan() { const g = new THREE.Group(), b = bx(.24, .008, .32, M(0xc89a62)); g.add(b); const k = bx(.2, .004, .28, M(0xf4f1e6)); k.position.y = .007; g.add(k);
   const c = bx(.07, .014, .03, M(0x8d949a, { metalness: .6 })); c.position.set(0, .012, -.14); g.add(c); return g; }
-export function buatKarung() { const g = new THREE.Group(), m = M(0xe8dfc8, { roughness: .95 }); const s = sh(new THREE.Mesh(new THREE.CapsuleGeometry(.2, .42, 6, 12), m)); s.rotation.z = Math.PI / 2; s.scale.set(1, 1, .75); g.add(s);
+export function buatKarung() { const g = new THREE.Group(), m = M(0xc9bc9a, { roughness: .98 }); const s = sh(new THREE.Mesh(new THREE.CapsuleGeometry(.2, .42, 6, 12), m)); s.rotation.z = Math.PI / 2; s.scale.set(1, 1, .75); g.add(s);
   const ik = bx(.08, .02, .5, M(0xb23a2a)); ik.position.y = .03; ik.position.x = -.05; g.add(ik); return g; }
 // gerobak sorong: pivot di sumbu roda; +z maju. group.userData.muat(n) / tip(k)
 export function buatGerobak() {

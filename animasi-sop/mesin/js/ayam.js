@@ -66,7 +66,7 @@ export class Kawanan {
   constructor(scene, aset, jumlah = [800, 480, 480, 480, 480, 480]) {
     this.aset = aset; this.hens = []; const rn = rng(42);
     jumlah.forEach((n, u) => { for (let i = 0; i < n; i++) this.hens.push({ id: this.hens.length, u, ph: rn() * 100, per: 4 + rn() * 4.5, pintu: Math.floor(rn() * 8), delay: rn(), tint: rn() }); });
-    this.mesh = {}; const tint = [new THREE.Color(1, 1, 1), new THREE.Color(.55, .5, .48), new THREE.Color(1.35, 1.15, .9), new THREE.Color(.8, .62, .5), new THREE.Color(1.9, 1.85, 1.8)];
+    this.mesh = {}; const tint = [new THREE.Color(1.45, 1.4, 1.3), new THREE.Color(.8, .76, .72), new THREE.Color(1.8, 1.65, 1.3), new THREE.Color(1.2, 1.05, .9), new THREE.Color(2.6, 2.55, 2.5)];
     this.tintC = tint;
     const mk = (g, cap, shadow) => { const m = new THREE.InstancedMesh(g, aset.mat, cap); m.frustumCulled = false; m.castShadow = shadow; m.receiveShadow = true; m.count = 0; m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
       m.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(cap * 3), 3); scene.add(m); return m; };

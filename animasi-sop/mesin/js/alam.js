@@ -54,12 +54,12 @@ export async function buatPohon(scene, daftar) {
 
 /* ---------------- rumput ---------------- */
 export function buatRumput(scene, areas) {
-  const c = document.createElement('canvas'); c.width = 256; c.height = 256; const g = c.getContext('2d'); const rn = rng(7);
-  for (let i = 0; i < 46; i++) { const x = 8 + rn() * 240, w = 5 + rn() * 9, h = 140 + rn() * 110, lean = (rn() - .5) * 50, hue = 78 + rn() * 28, l = 24 + rn() * 26;
-    const gr = g.createLinearGradient(0, 256, 0, 256 - h); gr.addColorStop(0, `hsl(${hue},45%,${l * .55}%)`); gr.addColorStop(1, `hsl(${hue + 10},58%,${l + 12}%)`); g.fillStyle = gr;
-    g.beginPath(); g.moveTo(x - w, 256); g.quadraticCurveTo(x - w * .3, 256 - h * .55, x + lean, 256 - h); g.quadraticCurveTo(x + w * .3, 256 - h * .5, x + w, 256); g.fill(); }
+  const c = document.createElement('canvas'); c.width = 512; c.height = 512; const g = c.getContext('2d'); const rn = rng(7);
+  for (let i = 0; i < 120; i++) { const x = 12 + rn() * 488, w = 3 + rn() * 6, h = 170 + rn() * 300, lean = (rn() - .5) * 90, hue = 70 + rn() * 34, l = 26 + rn() * 22;
+    const gr = g.createLinearGradient(0, 512, 0, 512 - h); gr.addColorStop(0, `hsl(${hue},38%,${l * .45}%)`); gr.addColorStop(.6, `hsl(${hue + 4},46%,${l * .9}%)`); gr.addColorStop(1, `hsl(${hue + 14},52%,${l + 16}%)`); g.fillStyle = gr;
+    g.beginPath(); g.moveTo(x - w, 512); g.quadraticCurveTo(x - w * .4, 512 - h * .55, x + lean, 512 - h); g.quadraticCurveTo(x + w * .4, 512 - h * .5, x + w, 512); g.fill(); }
   const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 8;
-  const mat = new THREE.MeshStandardMaterial({ map: tx, alphaTest: .45, side: THREE.DoubleSide, roughness: .9, color: new THREE.Color(1.05, 1.1, .9) });
+  const mat = new THREE.MeshStandardMaterial({ map: tx, alphaTest: .4, side: THREE.DoubleSide, roughness: .9, color: new THREE.Color(1.0, 1.0, .85) });
   mat.onBeforeCompile = sh => { sh.uniforms.uAngin = ANGIN; sh.vertexShader = 'uniform float uAngin;\n' + sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
       float ph = instanceMatrix[3].x * .45 + instanceMatrix[3].z * .38; float k = pow(max(uv.y, 0.), 2.);
       transformed.x += sin(uAngin * 2.2 + ph) * .09 * k + sin(uAngin * 5.1 + ph * 2.) * .025 * k; transformed.z += cos(uAngin * 1.9 + ph * 1.4) * .07 * k;`); };
@@ -67,13 +67,13 @@ export function buatRumput(scene, areas) {
   geo.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute([0, 0, 1, 0, 1, 1, 0, 1, 0, 0, 1, 0, 1, 1, 0, 1], 2)); geo.setIndex([0, 1, 2, 0, 2, 3, 4, 5, 6, 4, 6, 7]); geo.computeVertexNormals();
   geo.attributes.normal.array.fill(0); for (let i = 0; i < geo.attributes.normal.count; i++) geo.attributes.normal.setXYZ(i, 0, 1, 0);
   const pos = []; const r2 = rng(11);
-  for (const a of areas) { const n = Math.round(a.w * a.d * a.dens); for (let i = 0; i < n; i++) { const x = a.x + r2() * a.w, z = a.z + r2() * a.d; if (a.skip && a.skip(x, z)) continue; pos.push([x, z, .75 + r2() * .9, r2() * 6.28]); } }
-  const N = pos.length, im = new THREE.InstancedMesh(geo, mat, Math.min(N, 60000)); im.frustumCulled = false; im.castShadow = false; im.receiveShadow = true; im.count = 0; scene.add(im);
+  for (const a of areas) { const n = Math.round(a.w * a.d * a.dens); for (let i = 0; i < n; i++) { const x = a.x + r2() * a.w, z = a.z + r2() * a.d; if (a.skip && a.skip(x, z)) continue; pos.push([x, z, .42 + r2() * .42, r2() * 6.28]); } }
+  const N = pos.length, im = new THREE.InstancedMesh(geo, mat, Math.min(N, 60000)); im.frustumCulled = false; im.castShadow = false; im.receiveShadow = true; im.count = 0; im.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(im.instanceMatrix.count * 3), 3); scene.add(im);
   const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), s = new THREE.Vector3(), pv = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
-  return { jumlah: N, update(kamera, R = 130) { const cp = kamera.position; let n = 0; const cap = im.instanceMatrix.count;
+  return { jumlah: N, mesh: im, update(kamera, R = 130) { const cp = kamera.position; let n = 0; const cap = im.instanceMatrix.count;
     for (const [x, z, sc, r] of pos) { const dx = x - cp.x, dz = z - cp.z; if (dx * dx + dz * dz > R * R) continue; const f = Math.min(1, (R * R - dx * dx - dz * dz) / (R * R * .35)); if (f < 1 && hash(Math.floor(x * 10), Math.floor(z * 10), 3) > f) continue;
-      q.setFromAxisAngle(up, r); m4.compose(pv.set(x, 0, z), q, s.set(sc, sc * (.85 + .5 * hash(Math.floor(x * 3), Math.floor(z * 3), 4)), sc)); if (n >= cap) break; im.setMatrixAt(n++, m4); }
-    im.count = n; im.instanceMatrix.needsUpdate = true; } };
+      q.setFromAxisAngle(up, r); m4.compose(pv.set(x, 0, z), q, s.set(sc, sc * (.85 + .5 * hash(Math.floor(x * 3), Math.floor(z * 3), 4)), sc)); if (n >= cap) break; const vr = hash(Math.floor(x * 7), Math.floor(z * 7), 8), kc = .72 + vr * .5; im.instanceColor.setXYZ(n, kc * (1 + (vr - .5) * .25), kc, kc * (.85 + vr * .1)); im.setMatrixAt(n++, m4); }
+    im.count = n; im.instanceMatrix.needsUpdate = true; im.instanceColor.needsUpdate = true; } };
 }
 
 /* ---------------- burung ---------------- */

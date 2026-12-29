@@ -240,6 +240,19 @@ export function bangunDunia() {
     H.tirai.scale.x = 2; H.tirai.position.x = 20;
     return g;
   }
+  function papanNama(teks, w, h, x, y, z, ry, warna = '#1f5a3a') {
+    const c = document.createElement('canvas'); c.width = 1024; c.height = Math.round(1024 * h / w); const g = c.getContext('2d');
+    g.fillStyle = warna; g.fillRect(0, 0, c.width, c.height); g.strokeStyle = '#f3c76b'; g.lineWidth = 10; g.strokeRect(14, 14, c.width - 28, c.height - 28);
+    g.fillStyle = '#fff'; g.font = `800 ${Math.round(c.height * .42)}px Poppins, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(teks, c.width / 2, c.height / 2 + 4);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, .08), [M0(0x222), M0(0x222), M0(0x222), M0(0x222), new THREE.MeshStandardMaterial({ map: t, roughness: .55 }), M0(0x333)]);
+    m.position.set(x, y, z); m.rotation.y = ry; m.castShadow = true; dunia.add(m); return m; }
+  function tandai() {
+    // gerbang depan: dua tiang dan papan nama
+    [46, 54].forEach(x => box(.35, 3.6, .35, mat.beton, x, 1.8, 0, dunia)); box(8.4, .3, .4, mat.beton, 50, 3.7, 0, dunia); papanNama('ADEVA FARM', 5.2, 1.1, 50, 4.5, 0, 0);
+    papanNama('RUANG GANTI', 2.6, .5, 39, 3.4, 45.85, Math.PI); papanNama('CELUP KAKI WAJIB', 2.8, .5, 43, 3.4, 50.15, 0, '#a83228');
+    papanNama('GUDANG PAKAN', 3.6, .6, 64.6, 3.9, 50.1, 0); papanNama('RUMAH TELUR', 3.6, .6, 38, 3.9, 14.85, Math.PI); papanNama('MES ANAK KANDANG', 4.2, .6, 18, 3.9, 29.85, Math.PI); papanNama('KANTOR', 2.4, .55, 30, 3.9, 3.85, Math.PI);
+  }
+  tandai();
   kawasan();
   return { dunia, H, mat, T, helper: { box, plane, quad, pagar, M0, mk, kawatMat } };
 }

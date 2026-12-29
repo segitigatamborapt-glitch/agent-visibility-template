@@ -22,4 +22,8 @@ PY
 cp raw/*.fbx . && cd ../..
 # 2) Pohon: dibangkitkan dengan ez-tree (MIT) lewat Chromium
 mkdir -p gen/work && cd gen/work && cp ../gen_trees.html ../gen_trees.js . && npm init -y >/dev/null 2>&1 && npm install --silent @dgreenheck/ez-tree three@0.167.1 && mkdir -p ../../aset/pohon && node gen_trees.js ../../aset/pohon && cd ../..
+# 3) Font overlay: Poppins dan Nunito (SIL OFL), dari repositori google/fonts
+mkdir -p aset/font && cd aset/font && F=https://raw.githubusercontent.com/google/fonts/main/ofl
+for f in poppins/Poppins-ExtraBold.ttf poppins/Poppins-Bold.ttf poppins/Poppins-SemiBold.ttf; do curl -sS -fL -O "$F/$f"; done
+curl -sS -fL -o Nunito.ttf "$F/nunito/Nunito%5Bwght%5D.ttf"; cd ../..
 echo "aset siap"

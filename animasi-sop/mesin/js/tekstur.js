@@ -56,8 +56,8 @@ export function buatSemua() {
   }, 2.5);
   // paving andesit (susunan batu) -> halaman depan kandang
   T.paving = bangun(512, (u, v) => {
-    const w = worley(u, v, 9, 11), n = tor(u, v, 14, 3, 6), tepi = clamp(w.edge * 6), tone = .62 + w.id * .3 + (n - .5) * .25;
-    const k = tone * (.55 + .45 * tepi); return { rgb: [150 * k, 146 * k, 140 * k], h: tepi * .8 + n * .15, r: .55 + (1 - tepi) * .3 + (n - .5) * .3 };
+    const w = worley(u, v, 16, 11), n = tor(u, v, 14, 3, 6), tepi = clamp(w.edge * 5), tone = .74 + w.id * .2 + (n - .5) * .2;
+    const k = tone * (.72 + .28 * tepi); return { rgb: [168 * k, 163 * k, 155 * k], h: tepi * .8 + n * .15, r: .55 + (1 - tepi) * .3 + (n - .5) * .3 };
   }, 4.5);
   // sekam padi di dalam kandang: serpihan kuning-krem
   T.sekam = bangun(512, (u, v) => {
