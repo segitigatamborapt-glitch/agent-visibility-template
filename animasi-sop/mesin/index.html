@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><title>Sehari Bersama Anak Kandang</title>
+<script type="importmap">{"imports":{"three":"https://aset.lokal/three/build/three.module.js","three/addons/":"https://aset.lokal/three/examples/jsm/"}}</script>
+<style>
+:root{--hijau:#143327;--emas:#f3c76b;--putih:#fff}
+*{box-sizing:border-box;margin:0}
+html,body{width:100%;height:100%;background:#000;overflow:hidden;font-family:Nunito,'Segoe UI',system-ui,sans-serif}
+#stage{position:absolute;inset:0}
+#stage canvas{width:100%!important;height:100%!important;display:block}
+.ov{position:absolute;inset:0;pointer-events:none}
+#fade{position:absolute;inset:0;background:#000;opacity:0}
+#brand{position:absolute;right:3.2vw;top:2.6vw;text-align:right;color:#fff;font:700 .8vw/1.5 Poppins,sans-serif;letter-spacing:.35em;text-shadow:0 .1vw .5vw #0008}
+#brand b{display:block;font-size:1vw;letter-spacing:.4em}
+#card{position:absolute;left:3.4vw;bottom:7.5vw;width:34vw;opacity:0;color:#fff;text-shadow:0 .1vw .6vw #000a}
+#card .row{display:flex;align-items:baseline;gap:1vw}
+#clock{font:800 4vw/1 Poppins,sans-serif}
+#period{font:700 .9vw Poppins,sans-serif;letter-spacing:.3em;color:var(--emas)}
+#step{font:600 .9vw Poppins,sans-serif;letter-spacing:.2em;opacity:.8}
+#rule{width:3.2vw;height:.2vw;background:var(--emas);margin:.9vw 0 .7vw}
+#title{font:800 1.9vw/1.2 Poppins,sans-serif}
+#cap{font:600 1vw/1.5 Nunito,sans-serif;margin-top:.5vw;opacity:.92}
+#tl{position:absolute;left:10vw;right:10vw;bottom:2.6vw;height:.25vw;background:#fff3;border-radius:1vw}
+#tl-fill{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--emas);border-radius:1vw}
+#tl-dot{position:absolute;top:50%;width:.9vw;height:.9vw;margin:-.45vw 0 0 -.45vw;border-radius:50%;background:#fff;box-shadow:0 0 .8vw var(--emas)}
+.tick{position:absolute;top:50%;width:.35vw;height:.35vw;margin:-.17vw 0 0 -.17vw;border-radius:50%;background:#fff6}
+.tick.on{background:var(--emas)}
+.tlab{position:absolute;top:-1.5vw;font:600 .75vw Poppins,sans-serif;color:#fffc;transform:translateX(-50%)}
+#opener{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;opacity:0;text-shadow:0 .2vw 1.4vw #000b}
+#opener .k{font:600 1.1vw Poppins,sans-serif;letter-spacing:.5em;color:var(--emas);margin-bottom:1.4vw}
+#opener h1{font:800 5vw/1.05 Poppins,sans-serif;letter-spacing:.06em}
+#opener p{font:600 1.2vw Nunito,sans-serif;margin-top:1.6vw;letter-spacing:.08em}
+#ender{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;opacity:0;text-shadow:0 .2vw 1.4vw #000b}
+#ender h1{font:800 5vw/1 Poppins,sans-serif;margin:0;letter-spacing:.12em}
+#ender .t{font:600 1.3vw/1 Poppins,sans-serif;letter-spacing:.5em;color:var(--emas);margin-top:1.3vw}
+#ender p{font:600 .9vw/1.7 Nunito,sans-serif;margin-top:2.4vw;color:#dfe7da}
+#hud,#hudA{position:absolute;right:5vw;top:6.4vw;width:21vw;background:rgba(16,24,19,.78);border:.08vw solid rgba(243,199,107,.6);border-radius:.6vw;padding:1.3vw 1.5vw;color:#fff;font:600 1vw/1.6 Nunito,sans-serif;opacity:0}
+#hud h3,#hudA h3{margin:0 0 .7vw;font:800 1.05vw/1.2 Poppins,sans-serif;letter-spacing:.14em;color:var(--emas)}
+#hud .r,#hudA .r{display:flex;justify-content:space-between;border-bottom:.06vw solid rgba(255,255,255,.12);padding:.25vw 0}
+#hud .r span:last-child,#hudA .r span:last-child{font-family:Poppins,sans-serif;font-weight:600}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse at center,#0000 55%,#0006 100%)}
+</style></head><body>
+<div id="stage"></div>
+<div class="ov" id="vig"></div>
+<div class="ov" id="brand"><b>ADEVA FARM</b>SOP ANAK KANDANG</div>
+<div class="ov"><div id="card"><div class="row"><span id="clock">07.00</span><span id="period">PAGI</span><span id="step">01 / 16</span></div><div id="rule"></div><div id="title"></div><div id="cap"></div></div></div>
+<div class="ov"><div id="hudA"><h3>DAFTAR HADIR</h3>
+  <div class="r"><span>Tanggal</span><span>17 Okt 2026</span></div>
+  <div class="r"><span>Nama</span><span>Anak Kandang 1</span></div>
+  <div class="r"><span>Jam masuk</span><span>07.00 (tepat waktu)</span></div>
+  <div class="r"><span>Kondisi badan</span><span>Sehat ✓</span></div>
+  <div class="r"><span>Paraf</span><span>✓ ditandatangani</span></div></div></div>
+<div class="ov"><div id="hud"><h3>RECORDING KANDANG L1</h3>
+  <div class="r"><span>Tanggal</span><span>17 Okt 2026</span></div>
+  <div class="r"><span>Populasi</span><span>2.000 ekor</span></div>
+  <div class="r"><span>Pakan diberikan</span><span>190 kg</span></div>
+  <div class="r"><span>Telur hari ini</span><span>1.012 butir</span></div>
+  <div class="r"><span>Produksi (HDP)</span><span>50,6%</span></div>
+  <div class="r"><span>Telur retak / kotor</span><span>8 / 15</span></div>
+  <div class="r"><span>Ayam mati / sakit</span><span>0 / 1 (karantina)</span></div>
+  <div class="r"><span>Air minum</span><span>normal</span></div>
+  <div class="r"><span>Obat / vitamin</span><span>-</span></div></div></div>
+<div class="ov"><div id="opener"><div class="k">ADEVA FARM · KONAWE SELATAN</div><h1>SEHARI BERSAMA<br>ANAK KANDANG</h1><p>SOP harian 07.00 – 16.00 · kandang ayam KUB petelur semi umbaran</p></div></div>
+<div class="ov"><div id="ender"><h1>ADEVA FARM</h1><div class="t">BERSIH · DISIPLIN · TERCATAT</div><p>Animasi berdasarkan desain kawasan GT-00 dan kandang GT-01<br>Musik: komposisi orisinal bergaya country (instrumental)<br>Model 3D tokoh &amp; ayam: Microsoft Rocketbox (MIT) · pohon: ez-tree (MIT)</p></div></div>
+<div class="ov"><div id="tl"><div id="tl-fill"></div><div id="tl-dot"></div></div></div>
+<div class="ov" id="fade"></div>
+<script type="module" src="https://aset.lokal/js/main.js"></script>
+</body></html>
