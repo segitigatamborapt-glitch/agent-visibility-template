@@ -102,7 +102,7 @@ function setTime(t) {
   overlay(t, S, tau, clockH);
   // kabut pagi menebal dekat tanah (langkah 8), lantai basah (4-5)
   const pagi = clamp(1 - (clockH - 7) / 3.2), sore = clamp((clockH - 15.2) / .8);
-  KABUT.value.set(.13, 1.0 * pagi + .45 * sore + .08, 1); scene.fog.density *= 1;
+  KABUT.value.set(.13, .8 * pagi + .45 * sore + .08, 1); scene.fog.density *= 1;
   cermin.atur(.55 * clamp(1 - (clockH - 7) / 6) + .15, t);
   const jarak = camera.position.distanceTo(tgt), ap = S.dof !== undefined ? S.dof : (S.hide ? 1.6 : 5);
   pasca.render({ fokus: S.fokus ?? jarak, apertur: ap, bloom: .2 + .16 * cah.hangat, hangat: cah.hangat, waktu: t, ambang: .92 });
@@ -131,5 +131,6 @@ function overlay(t, S, tau, clockH) {
   const ha = S.hud === 2 ? smooth((tau - 2.7) / .7) * (1 - smooth((tau - 6.0) / .5)) : 0; $('hudA').style.opacity = ha.toFixed(3); $('hudA').style.transform = `translateY(${(1 - ha) * 30}px)`;
 }
 await document.fonts.load('800 20px Poppins'); await document.fonts.load('600 20px Poppins'); await document.fonts.load('700 20px Poppins'); await document.fonts.load('600 20px Nunito'); await document.fonts.ready;
-window.__setTime = setTime; window.__total = TOTAL; window.__fps = FPS; window.__ready = true;
+window.__setTime = setTime;
+window.__ctxLost = () => renderer.getContext().isContextLost(); window.__total = TOTAL; window.__fps = FPS; window.__ready = true;
 window.__dbg = { scene, camera, renderer, kawanan, WK, ST, FR, W, L, alamP, rumput };

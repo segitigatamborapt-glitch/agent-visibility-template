@@ -14,7 +14,9 @@ const path=require('path'),fs=require('fs'),{spawn}=require('child_process');
  const t0=Date.now();
  for(let f=A;f<B;f++){
    await pg.evaluate(t=>window.__setTime(t),f/24);
-   const buf=await pg.screenshot({type:'jpeg',quality:95,timeout:0});
+   let buf=await pg.screenshot({type:'jpeg',quality:95,timeout:0});
+   // konteks GPU hilang (memori habis) memberi bingkai putih kosong: hentikan agar potongan dirender ulang. Bingkai gelap saat transisi itu wajar.
+   if(await pg.evaluate(()=>window.__ctxLost())){ff.stdin.end();fs.writeFileSync(out+'.log',`GAGAL frame ${f} (konteks GPU hilang)\n`);await br.close();process.exit(3);}
    if(!ff.stdin.write(buf)) await new Promise(r=>ff.stdin.once('drain',r));
    if((f-A)%24===0) fs.writeFileSync(out+'.log',`${f} ${(f-A+1)}/${B-A} ${((Date.now()-t0)/(f-A+1)/1000).toFixed(2)} s/frame errs ${errs.length}\n`);
  }
