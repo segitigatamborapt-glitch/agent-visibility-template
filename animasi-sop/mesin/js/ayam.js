@@ -60,7 +60,7 @@ export const unitInfo = u => { const c = u < 3 ? 0 : 1, r = u % 3, yk = 53 + 51.
   dalam: { x0: KX[c] + 1.2, x1: KX[c] + 38.8, z0: yk + 1.3, z1: yk + 8.7 }, luar: { x0: COLS[c] + 1.5, x1: COLS[c] + 43.5, z0: yk + 11.5, z1: yk + 47 },
   pintu: j => ({ x: KX[c] + 40 - PU[j], zIn: yk + 9.3, zOut: yk + 11 }) }; };
 const R = (id, k, s) => hash(id, k, s);
-const MAKS = 900;
+const MAKS = 900, ALAS = .31;
 
 export class Kawanan {
   constructor(scene, aset, jumlah = [800, 480, 480, 480, 480, 480]) {
@@ -104,6 +104,8 @@ export class Kawanan {
     let pose; const tt = t * 2 + h.ph;
     if (walk) pose = 'walk' + (Math.floor(tt * 2.2) % 4);
     else { const c = Math.floor((t + h.ph * 3) / 1.1) + h.id, r = R(c, h.id, 7); pose = r < .45 ? 'peck' + (1 + Math.floor((t * 4 + h.ph) % 3)) : r < .6 ? 'lookL' : r < .75 ? 'lookR' : r < .82 ? 'scratch' : 'idle'; if (pose.startsWith('peck') && (Math.floor(t * 3 + h.ph) % 2)) pose = 'peck1'; }
+    // lantai kandang (sekam) 0,31 m di atas tanah; turun mengikuti jalur pintu pop-door (zIn -> zOut) ke tanah umbaran
+    hasil.y = ALAS * (1 - smooth(clamp((z - (u.yk + 9.3)) / 1.7)));
     hasil.x = x; hasil.z = z; hasil.h = hd; hasil.pose = pose;
   }
   update(t, kamera, ctx) {
@@ -115,8 +117,8 @@ export class Kawanan {
       if (e.u === 0 && ctx.mode0) mode = ctx.mode0;
       this.keadaan(e, t, mode, e.u === 0 ? ctx : { ...ctx, pekerja: null, tauPintu: null }, h);
       const dx = h.x - cp.x, dz = h.z - cp.z, dist = Math.hypot(dx, dz, cp.y - .2);
-      if (dist > 170) continue; this._sp.set(this._p.set(h.x, .2, h.z), .5); if (!this._f.intersectsSphere(this._sp)) continue;
-      this._q.setFromAxisAngle(AX.y, h.h); this._s.setScalar(.88 + e.tint * .2); this._m.compose(this._p.set(h.x, 0, h.z), this._q, this._s);
+      if (dist > 170) continue; this._sp.set(this._p.set(h.x, h.y + .2, h.z), .5); if (!this._f.intersectsSphere(this._sp)) continue;
+      this._q.setFromAxisAngle(AX.y, h.h); this._s.setScalar(.88 + e.tint * .2); this._m.compose(this._p.set(h.x, h.y, h.z), this._q, this._s);
       const ti = this.tintC[e.tint < .5 ? 0 : e.tint < .68 ? 3 : e.tint < .82 ? 2 : e.tint < .93 ? 1 : 4];
       const m = dist < 38 ? this.mesh[h.pose] : this.lo; if (m.count >= m.instanceMatrix.count) continue;
       m.setMatrixAt(m.count, this._m); m.instanceColor.setXYZ(m.count, ti.r, ti.g, ti.b); m.count++;
