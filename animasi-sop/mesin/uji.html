@@ -1,0 +1,25 @@
+<!doctype html><meta charset="utf-8"><script type="importmap">{"imports":{"three":"https://aset.lokal/three/build/three.module.js","three/addons/":"https://aset.lokal/three/examples/jsm/"}}</script>
+<style>html,body{margin:0;background:#789}</style><div id="s"></div>
+<script type="module">
+import * as THREE from 'three';
+import { buatManusia, terapkanPose, tapakKaki } from 'https://aset.lokal/js/manusia.js';
+const W = 1280, H = 720; const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); renderer.setSize(W, H); document.getElementById('s').appendChild(renderer.domElement);
+renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping;
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x889aaa); scene.add(new THREE.HemisphereLight(0xffffff, 0x665544, 1.6)); const d = new THREE.DirectionalLight(0xffffff, 2.2); d.position.set(3, 5, 4); scene.add(d);
+const g = new THREE.Mesh(new THREE.PlaneGeometry(20, 20), new THREE.MeshStandardMaterial({ color: 0x777777 })); g.rotation.x = -Math.PI / 2; scene.add(g);
+const cam = new THREE.PerspectiveCamera(30, W / H, .05, 100);
+const POSES = {
+  rest: {}, idle: { shL: 3, shR: 3, szL: 6, szR: 6 },
+  walk: { hpL: 25, hpR: -20, knL: 5, knR: 35, shL: -18, shR: 18, elL: 10, elR: 25, szL: 6, szR: 6 },
+  scoop: { bend: 30, hpL: 20, hpR: 15, knL: 25, knR: 20, shL: 45, shR: 55, elL: 60, elR: 70, szL: 8, szR: 8, headX: 20 },
+  sit: { py: .5, hpL: 88, hpR: 84, knL: 92, knR: 88, shL: 25, elL: 70, shR: 30, elR: 80, szL: 6, szR: 6 },
+  crouch: { hpL: 105, hpR: 92, knL: 128, knR: 118, anL: -22, anR: -22, bend: 30, shL: 55, shR: 60, elL: 30, elR: 35, py: .6 },
+  pull: { shL: 130, shR: 90, elL: 20, elR: 20, headX: -20 }, write: { shL: 32, elL: 85, szL: 14, shR: 30, elR: 72, szR: 18, headX: 22, bend: 6 },
+};
+window.__tampil = async (jenis, nama, cx, cy, cz, ty, fov) => {
+  while (scene.children.length > 4) scene.remove(scene.children[scene.children.length - 1]);
+  const h = await buatManusia(jenis); scene.add(h.R); terapkanPose(h, POSES[nama]); tapakKaki(h, 0);
+  cam.fov = fov || 30; cam.updateProjectionMatrix(); cam.position.set(cx, cy, cz); cam.lookAt(0, ty, 0); renderer.render(scene, cam);
+};
+window.__ready = true;
+</script>

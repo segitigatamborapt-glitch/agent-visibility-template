@@ -1,0 +1,25 @@
+<!doctype html><meta charset="utf-8"><title>gen</title>
+<script type="importmap">{"imports":{"three":"https://aset.lokal/three167/build/three.module.js","three/addons/":"https://aset.lokal/three167/examples/jsm/","ez-tree":"https://aset.lokal/eztree/build/ez-tree.es.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';
+import { Tree } from 'ez-tree';
+window.gen = async (preset, lo, seed) => {
+  const t = new Tree(); t.loadPreset(preset); if (seed) t.options.seed = seed;
+  const o = t.options;
+  if (lo) { // versi ringan untuk jarak jauh: ranting dan daun dikurangi, daun diperbesar
+    o.leaves.count = Math.max(8, Math.round(o.leaves.count * .3)); o.leaves.size = o.leaves.size * 1.7;
+    for (const k of Object.keys(o.branch.segments)) o.branch.segments[k] = Math.max(1, Math.round(o.branch.segments[k] / 2));
+    for (const k of Object.keys(o.branch.sections)) o.branch.sections[k] = Math.max(2, Math.round(o.branch.sections[k] / 2));
+  }
+  t.generate();
+  const box = new THREE.Box3().setFromObject(t); const h = box.max.y - box.min.y;
+  const g = new THREE.Group(); t.position.y = -box.min.y; g.add(t); g.scale.setScalar(1 / h);   // tinggi = 1
+  g.updateMatrixWorld(true);
+  const buf = await new Promise((res, rej) => new GLTFExporter().parse(g, res, rej, { binary: true, maxTextureSize: 1024 }));
+  let s = ''; const u = new Uint8Array(buf); for (let i = 0; i < u.length; i += 8192) s += String.fromCharCode.apply(null, u.subarray(i, i + 8192));
+  let tri = 0; t.traverse(m => { if (m.isMesh) { const gg = m.geometry; tri += (gg.index ? gg.index.count : gg.attributes.position.count) / 3; } });
+  return { b64: btoa(s), tri: Math.round(tri), h };
+};
+window.__ready = true;
+</script>
