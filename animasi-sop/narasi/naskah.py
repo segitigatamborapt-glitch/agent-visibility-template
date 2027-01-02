@@ -1,0 +1,20 @@
+# (mulai_detik, selesai_detik, teks) — mulai = awal bab di video; selesai = awal bab berikutnya
+NASKAH = [
+ (0.0, 9.0, "Selamat datang di Adeva Farm. Ini gambaran sehari kerja anak kandang, dari pukul tujuh pagi sampai empat sore."),
+ (9.0, 17.0, "Pukul tujuh, anak kandang datang tepat waktu dan mengisi daftar hadir."),
+ (17.0, 28.0, "Sebelum masuk, mereka mandi dan berganti pakaian. Pakai sepatu bot kandang, lalu celup kaki di desinfektan. Pakaian kandang tidak dibawa keluar zona."),
+ (28.0, 40.0, "Periksa ayam yang sakit atau mati, cium bau amonia, dan cek suhu kandang. Setelah itu gulung tirai agar udara segar masuk."),
+ (40.0, 52.0, "Pakan diambil dari gudang lewat pintu utara. Masuk dulu, keluar dulu, agar stok pakan tidak tertahan."),
+ (52.0, 64.0, "Pagi ini pakan diberikan sekitar seratus lima belas kilogram untuk dua ribu ekor. Ratakan di semua tempat pakan."),
+ (64.0, 71.0, "Cuci dan isi ulang tempat minum. Air berasal dari sumur bor, lewat menara tandon."),
+ (71.0, 85.0, "Pintu umbaran dibuka. Ayam keluar merumput di umbaran seluas empat puluh lima kali tiga puluh delapan meter sampai sore."),
+ (85.0, 97.0, "Ambil telur dari sarang. Pisahkan telur retak dan telur kotor."),
+ (97.0, 116.0, "Ganti sekam yang basah. Kotoran dibawa lewat jalan gerobak dan gerbang kotor ke rumah kompos, supaya tidak bercampur dengan jalur bersih."),
+ (116.0, 124.0, "Periksa pagar, tempat minum, dan peneduh. Ayam yang lemas dipindah ke kandang karantina."),
+ (124.0, 131.0, "Istirahat dan makan siang di mes. Makanan tidak dibawa masuk ke kandang."),
+ (131.0, 143.0, "Telur siang diserahkan di gerbang zona. Petugas rumah telur menyortir dan menghitung."),
+ (143.0, 150.0, "Pakan sore diberikan sekitar tujuh puluh lima kilogram per kandang, sisa jatah harian."),
+ (150.0, 163.0, "Giring ayam masuk kandang, tutup pintu umbaran, dan atur tirai untuk malam."),
+ (163.0, 170.0, "Catat recording harian: pakan, telur, ayam mati, obat, dan kejadian hari ini."),
+ (170.0, 186.0, "Pulang lewat ruang ganti. Lepas pakaian kandang, mandi, dan cuci tangan. Kerja hari ini selesai, terima kasih sudah menonton."),
+]

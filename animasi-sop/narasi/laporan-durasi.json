@@ -1,0 +1,155 @@
+[
+ {
+  "bab": 0,
+  "mulai": 0.0,
+  "selesai": 9.0,
+  "jendela": 9.0,
+  "durasi": 8.87,
+  "sisa": 0.13,
+  "sr": 44100
+ },
+ {
+  "bab": 1,
+  "mulai": 9.0,
+  "selesai": 17.0,
+  "jendela": 8.0,
+  "durasi": 5.39,
+  "sisa": 2.61,
+  "sr": 44100
+ },
+ {
+  "bab": 2,
+  "mulai": 17.0,
+  "selesai": 28.0,
+  "jendela": 11.0,
+  "durasi": 10.71,
+  "sisa": 0.29,
+  "sr": 44100
+ },
+ {
+  "bab": 3,
+  "mulai": 28.0,
+  "selesai": 40.0,
+  "jendela": 12.0,
+  "durasi": 9.3,
+  "sisa": 2.7,
+  "sr": 44100
+ },
+ {
+  "bab": 4,
+  "mulai": 40.0,
+  "selesai": 52.0,
+  "jendela": 12.0,
+  "durasi": 7.72,
+  "sisa": 4.28,
+  "sr": 44100
+ },
+ {
+  "bab": 5,
+  "mulai": 52.0,
+  "selesai": 64.0,
+  "jendela": 12.0,
+  "durasi": 8.88,
+  "sisa": 3.12,
+  "sr": 44100
+ },
+ {
+  "bab": 6,
+  "mulai": 64.0,
+  "selesai": 71.0,
+  "jendela": 7.0,
+  "durasi": 6.73,
+  "sisa": 0.27,
+  "sr": 44100
+ },
+ {
+  "bab": 7,
+  "mulai": 71.0,
+  "selesai": 85.0,
+  "jendela": 14.0,
+  "durasi": 9.4,
+  "sisa": 4.6,
+  "sr": 44100
+ },
+ {
+  "bab": 8,
+  "mulai": 85.0,
+  "selesai": 97.0,
+  "jendela": 12.0,
+  "durasi": 5.28,
+  "sisa": 6.72,
+  "sr": 44100
+ },
+ {
+  "bab": 9,
+  "mulai": 97.0,
+  "selesai": 116.0,
+  "jendela": 19.0,
+  "durasi": 10.13,
+  "sisa": 8.87,
+  "sr": 44100
+ },
+ {
+  "bab": 10,
+  "mulai": 116.0,
+  "selesai": 124.0,
+  "jendela": 8.0,
+  "durasi": 6.97,
+  "sisa": 1.03,
+  "sr": 44100
+ },
+ {
+  "bab": 11,
+  "mulai": 124.0,
+  "selesai": 131.0,
+  "jendela": 7.0,
+  "durasi": 5.88,
+  "sisa": 1.12,
+  "sr": 44100
+ },
+ {
+  "bab": 12,
+  "mulai": 131.0,
+  "selesai": 143.0,
+  "jendela": 12.0,
+  "durasi": 6.39,
+  "sisa": 5.61,
+  "sr": 44100
+ },
+ {
+  "bab": 13,
+  "mulai": 143.0,
+  "selesai": 150.0,
+  "jendela": 7.0,
+  "durasi": 6.71,
+  "sisa": 0.29,
+  "sr": 44100
+ },
+ {
+  "bab": 14,
+  "mulai": 150.0,
+  "selesai": 163.0,
+  "jendela": 13.0,
+  "durasi": 5.96,
+  "sisa": 7.04,
+  "sr": 44100
+ },
+ {
+  "bab": 15,
+  "mulai": 163.0,
+  "selesai": 170.0,
+  "jendela": 7.0,
+  "durasi": 6.68,
+  "sisa": 0.32,
+  "sr": 44100
+ },
+ {
+  "bab": 16,
+  "mulai": 170.0,
+  "selesai": 186.0,
+  "jendela": 16.0,
+  "durasi": 9.54,
+  "sisa": 6.46,
+  "sr": 44100
+ }
+]
